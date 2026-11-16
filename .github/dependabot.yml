@@ -1,0 +1,25 @@
+# Dependabot: weekly pull requests that update the project's dependencies, the
+# workflow's actions and the dev container's image. Written by Yukibana Light's Download.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: "/.devcontainer"
+    schedule:
+      interval: weekly
+    groups:
+      docker:
+        patterns: ["*"]

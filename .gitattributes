@@ -1,0 +1,22 @@
+# Line endings: LF in the repository and in every checkout, whatever
+# core.autocrlf says, so Windows, macOS, Linux, containers and CI agree.
+* text=auto eol=lf
+
+# Windows' own scripts, which need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.wasm binary
+*.woff binary
+*.woff2 binary

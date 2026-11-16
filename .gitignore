@@ -1,0 +1,7 @@
+# Build output
+node_modules/
+dist/
+
+# Editors and systems
+.idea/
+.DS_Store

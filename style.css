@@ -1,0 +1,12 @@
+/* The canvas fills the page: no margin, no scroll bars. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* A canvas is inline by default, which leaves a gap below it. */
+canvas {
+  display: block;
+}

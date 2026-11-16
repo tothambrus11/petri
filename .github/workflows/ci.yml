@@ -1,0 +1,55 @@
+# GitHub Actions: builds, tests and checks the format of the project for every pull
+# request and push to main. Written by Yukibana Light's Download; change it like any file.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels the run it supersedes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: "node:24"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Type-check
+        run: |
+          npm run typecheck
+      - name: Build
+        run: |
+          npm run build
+
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: "node:24"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Prettier
+        run: |
+          npx --yes prettier@3.9.10 --check '**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,html,htm,css}'

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>p5.js sketch</title>
+    <script src="https://cdn.jsdelivr.net/npm/elkjs@0.12.1/lib/elk.bundled.js"></script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- A classic script, not a module, so that setup() and draw() are globals. -->
+    <script src="./sketch.ts"></script>
+    <!-- p5.js in global mode: once the page has loaded, it calls setup() and draw(). -->
+    <script type="module">
+      import p5 from 'p5';
+      window.p5 = p5; // as p5.min.js would, for p5.Vector and the like
+    </script>
+  </body>
+</html>

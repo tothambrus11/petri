@@ -1,0 +1,14 @@
+{
+  "name": "Web: p5.js sketch, global mode (TypeScript) project",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": "npm install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}
