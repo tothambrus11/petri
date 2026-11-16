@@ -5,3 +5,6 @@ dist/
 # Editors and systems
 .idea/
 .DS_Store
+
+# Wrangler
+.wrangler/
